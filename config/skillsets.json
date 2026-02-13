@@ -1,0 +1,1759 @@
+{
+  "metadata": {
+    "title": "PhD Research Skills Framework",
+    "description": "Comprehensive skillset requirements for PhD candidates across Indian research domains",
+    "version": "1.0",
+    "date_created": "October 2025"
+  },
+  "core_phd_requirements": {
+    "description": "Basic skills all PhD candidates should possess",
+    "skills": [
+      "Excel",
+      "Statistics",
+      "Research Methodology",
+      "Technical Writing",
+      "Python",
+      "R"
+    ]
+  },
+  "domain_skillsets": {
+    "Engineering & Technology": {
+      "specialties": {
+        "Computer Science & Engineering": {
+          "core_skills": [
+            "Python",
+            "Java",
+            "C++",
+            "Data Structures",
+            "Algorithms"
+          ],
+          "specialized_skills": [
+            "Machine Learning",
+            "TensorFlow",
+            "PyTorch",
+            "SQL",
+            "Git",
+            "Linux"
+          ],
+          "tools": [
+            "Docker",
+            "Kubernetes",
+            "AWS",
+            "Azure"
+          ],
+          "all_required_skills": [
+            "Python",
+            "Kubernetes",
+            "Linux",
+            "C++",
+            "Git",
+            "Data Structures",
+            "AWS",
+            "SQL",
+            "PyTorch",
+            "Technical Writing",
+            "Algorithms",
+            "Azure",
+            "TensorFlow",
+            "Docker",
+            "Statistics",
+            "Java",
+            "Excel",
+            "Research Methodology",
+            "Machine Learning"
+          ]
+        },
+        "Electrical & Electronics Engineering": {
+          "core_skills": [
+            "MATLAB",
+            "Circuit Analysis",
+            "Signal Processing",
+            "Control Systems"
+          ],
+          "specialized_skills": [
+            "Simulink",
+            "SPICE",
+            "VHDL",
+            "Verilog",
+            "LabVIEW"
+          ],
+          "tools": [
+            "Oscilloscope",
+            "Multimeter",
+            "CAD Tools"
+          ],
+          "all_required_skills": [
+            "CAD Tools",
+            "Multimeter",
+            "VHDL",
+            "Oscilloscope",
+            "Signal Processing",
+            "Simulink",
+            "MATLAB",
+            "LabVIEW",
+            "Research Methodology",
+            "Statistics",
+            "Verilog",
+            "Control Systems",
+            "SPICE",
+            "Circuit Analysis",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Mechanical Engineering": {
+          "core_skills": [
+            "CAD",
+            "SolidWorks",
+            "AutoCAD",
+            "Thermodynamics",
+            "Mechanics"
+          ],
+          "specialized_skills": [
+            "ANSYS",
+            "MATLAB",
+            "CFD",
+            "FEA",
+            "Material Science"
+          ],
+          "tools": [
+            "3D Printing",
+            "CNC",
+            "Manufacturing Processes"
+          ],
+          "all_required_skills": [
+            "CNC",
+            "SolidWorks",
+            "MATLAB",
+            "Research Methodology",
+            "AutoCAD",
+            "3D Printing",
+            "Manufacturing Processes",
+            "Statistics",
+            "Thermodynamics",
+            "FEA",
+            "Mechanics",
+            "Material Science",
+            "CFD",
+            "CAD",
+            "Technical Writing",
+            "ANSYS",
+            "Excel"
+          ]
+        },
+        "Civil Engineering": {
+          "core_skills": [
+            "AutoCAD",
+            "Structural Analysis",
+            "Surveying",
+            "Construction Management"
+          ],
+          "specialized_skills": [
+            "STAAD Pro",
+            "ETABS",
+            "GIS",
+            "Remote Sensing",
+            "BIM"
+          ],
+          "tools": [
+            "Revit",
+            "Civil 3D",
+            "ArcGIS"
+          ],
+          "all_required_skills": [
+            "BIM",
+            "Surveying",
+            "Civil 3D",
+            "GIS",
+            "Remote Sensing",
+            "ArcGIS",
+            "Research Methodology",
+            "AutoCAD",
+            "STAAD Pro",
+            "Statistics",
+            "ETABS",
+            "Revit",
+            "Construction Management",
+            "Structural Analysis",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Chemical Engineering": {
+          "core_skills": [
+            "Process Engineering",
+            "Thermodynamics",
+            "Mass Transfer",
+            "Reaction Engineering"
+          ],
+          "specialized_skills": [
+            "Aspen Plus",
+            "HYSYS",
+            "MATLAB",
+            "Process Simulation"
+          ],
+          "tools": [
+            "ChemCAD",
+            "Process Safety Analysis"
+          ],
+          "all_required_skills": [
+            "ChemCAD",
+            "MATLAB",
+            "Research Methodology",
+            "Reaction Engineering",
+            "Mass Transfer",
+            "Process Simulation",
+            "Statistics",
+            "Thermodynamics",
+            "Process Engineering",
+            "Aspen Plus",
+            "Process Safety Analysis",
+            "HYSYS",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Biotechnology & Bioengineering": {
+          "core_skills": [
+            "Molecular Biology",
+            "Biochemistry",
+            "Cell Culture",
+            "Genetics"
+          ],
+          "specialized_skills": [
+            "Bioinformatics",
+            "Python",
+            "R",
+            "Protein Engineering",
+            "CRISPR"
+          ],
+          "tools": [
+            "PCR",
+            "BLAST",
+            "Sequencing Analysis"
+          ],
+          "all_required_skills": [
+            "CRISPR",
+            "Sequencing Analysis",
+            "Python",
+            "PCR",
+            "Biochemistry",
+            "Molecular Biology",
+            "Research Methodology",
+            "Genetics",
+            "Statistics",
+            "Bioinformatics",
+            "Protein Engineering",
+            "Cell Culture",
+            "R",
+            "Technical Writing",
+            "BLAST",
+            "Excel"
+          ]
+        },
+        "Information Technology": {
+          "core_skills": [
+            "Programming",
+            "Database Management",
+            "Web Development",
+            "Networking"
+          ],
+          "specialized_skills": [
+            "Java",
+            "Python",
+            "SQL",
+            "JavaScript",
+            "Cloud Computing"
+          ],
+          "tools": [
+            "Docker",
+            "Git",
+            "AWS",
+            "DevOps"
+          ],
+          "all_required_skills": [
+            "AWS",
+            "Programming",
+            "JavaScript",
+            "Python",
+            "DevOps",
+            "Database Management",
+            "Research Methodology",
+            "Docker",
+            "Statistics",
+            "Networking",
+            "Git",
+            "Cloud Computing",
+            "Java",
+            "SQL",
+            "Technical Writing",
+            "Web Development",
+            "Excel"
+          ]
+        },
+        "Electronics & Communication": {
+          "core_skills": [
+            "Digital Electronics",
+            "Communication Systems",
+            "Signal Processing"
+          ],
+          "specialized_skills": [
+            "MATLAB",
+            "VHDL",
+            "Embedded C",
+            "DSP",
+            "RF Design"
+          ],
+          "tools": [
+            "FPGA",
+            "Microcontrollers",
+            "Network Analyzer"
+          ],
+          "all_required_skills": [
+            "VHDL",
+            "Communication Systems",
+            "Signal Processing",
+            "Digital Electronics",
+            "MATLAB",
+            "Research Methodology",
+            "Embedded C",
+            "Statistics",
+            "RF Design",
+            "DSP",
+            "Network Analyzer",
+            "FPGA",
+            "Microcontrollers",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Aerospace Engineering": {
+          "core_skills": [
+            "Aerodynamics",
+            "Flight Mechanics",
+            "Propulsion",
+            "Aircraft Design"
+          ],
+          "specialized_skills": [
+            "MATLAB",
+            "CFD",
+            "ANSYS",
+            "Structural Analysis"
+          ],
+          "tools": [
+            "CAD",
+            "Wind Tunnel Testing"
+          ],
+          "all_required_skills": [
+            "CAD",
+            "Aerodynamics",
+            "Wind Tunnel Testing",
+            "Flight Mechanics",
+            "Propulsion",
+            "MATLAB",
+            "Research Methodology",
+            "Statistics",
+            "CFD",
+            "Structural Analysis",
+            "Aircraft Design",
+            "Technical Writing",
+            "ANSYS",
+            "Excel"
+          ]
+        },
+        "Materials Science & Engineering": {
+          "core_skills": [
+            "Materials Characterization",
+            "Solid State Physics",
+            "Crystallography"
+          ],
+          "specialized_skills": [
+            "XRD",
+            "SEM",
+            "TEM",
+            "MATLAB",
+            "Materials Modeling"
+          ],
+          "tools": [
+            "Spectroscopy",
+            "Microscopy"
+          ],
+          "all_required_skills": [
+            "TEM",
+            "MATLAB",
+            "Solid State Physics",
+            "Research Methodology",
+            "Spectroscopy",
+            "Statistics",
+            "XRD",
+            "Materials Characterization",
+            "Materials Modeling",
+            "Microscopy",
+            "Crystallography",
+            "SEM",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Physical Sciences": {
+      "specialties": {
+        "Physics": {
+          "core_skills": [
+            "Quantum Mechanics",
+            "Classical Mechanics",
+            "Statistical Physics"
+          ],
+          "specialized_skills": [
+            "MATLAB",
+            "Python",
+            "C++",
+            "Numerical Methods",
+            "Data Analysis"
+          ],
+          "tools": [
+            "LabVIEW",
+            "Origin",
+            "Mathematica"
+          ],
+          "all_required_skills": [
+            "Classical Mechanics",
+            "Python",
+            "Statistical Physics",
+            "Origin",
+            "MATLAB",
+            "LabVIEW",
+            "Research Methodology",
+            "Numerical Methods",
+            "Data Analysis",
+            "Statistics",
+            "C++",
+            "Quantum Mechanics",
+            "Mathematica",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Chemistry": {
+          "core_skills": [
+            "Organic Chemistry",
+            "Inorganic Chemistry",
+            "Physical Chemistry"
+          ],
+          "specialized_skills": [
+            "Spectroscopy",
+            "Chromatography",
+            "NMR",
+            "Mass Spectrometry"
+          ],
+          "tools": [
+            "ChemDraw",
+            "Gaussian",
+            "MATLAB"
+          ],
+          "all_required_skills": [
+            "ChemDraw",
+            "Inorganic Chemistry",
+            "Physical Chemistry",
+            "Organic Chemistry",
+            "Gaussian",
+            "Research Methodology",
+            "Spectroscopy",
+            "Chromatography",
+            "MATLAB",
+            "Statistics",
+            "NMR",
+            "Mass Spectrometry",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Mathematics": {
+          "core_skills": [
+            "Calculus",
+            "Linear Algebra",
+            "Differential Equations",
+            "Abstract Algebra"
+          ],
+          "specialized_skills": [
+            "MATLAB",
+            "Python",
+            "R",
+            "Mathematica",
+            "LaTeX"
+          ],
+          "tools": [
+            "SageMath",
+            "Maple",
+            "Statistical Software"
+          ],
+          "all_required_skills": [
+            "Differential Equations",
+            "Python",
+            "Linear Algebra",
+            "MATLAB",
+            "Research Methodology",
+            "LaTeX",
+            "Statistics",
+            "Statistical Software",
+            "SageMath",
+            "Mathematica",
+            "Maple",
+            "Calculus",
+            "R",
+            "Technical Writing",
+            "Abstract Algebra",
+            "Excel"
+          ]
+        },
+        "Astronomy & Astrophysics": {
+          "core_skills": [
+            "Observational Astronomy",
+            "Theoretical Astrophysics",
+            "Stellar Physics"
+          ],
+          "specialized_skills": [
+            "Python",
+            "IDL",
+            "MATLAB",
+            "Data Analysis",
+            "Image Processing"
+          ],
+          "tools": [
+            "Telescope Operation",
+            "Astronomical Software"
+          ],
+          "all_required_skills": [
+            "Image Processing",
+            "Python",
+            "Telescope Operation",
+            "Observational Astronomy",
+            "MATLAB",
+            "Research Methodology",
+            "Data Analysis",
+            "IDL",
+            "Statistics",
+            "Stellar Physics",
+            "Astronomical Software",
+            "Theoretical Astrophysics",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Earth Sciences": {
+          "core_skills": [
+            "Geology",
+            "Geophysics",
+            "Remote Sensing",
+            "GIS"
+          ],
+          "specialized_skills": [
+            "ArcGIS",
+            "QGIS",
+            "MATLAB",
+            "Python",
+            "Seismic Analysis"
+          ],
+          "tools": [
+            "GPS",
+            "Geological Mapping"
+          ],
+          "all_required_skills": [
+            "Geology",
+            "QGIS",
+            "Python",
+            "Remote Sensing",
+            "GIS",
+            "MATLAB",
+            "ArcGIS",
+            "Research Methodology",
+            "Geological Mapping",
+            "Seismic Analysis",
+            "Statistics",
+            "GPS",
+            "Geophysics",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Life Sciences & Medicine": {
+      "specialties": {
+        "Biological Sciences": {
+          "core_skills": [
+            "Cell Biology",
+            "Molecular Biology",
+            "Genetics",
+            "Biochemistry"
+          ],
+          "specialized_skills": [
+            "PCR",
+            "Cloning",
+            "Sequencing",
+            "Bioinformatics",
+            "Python",
+            "R"
+          ],
+          "tools": [
+            "Flow Cytometry",
+            "ELISA",
+            "Western Blotting"
+          ],
+          "all_required_skills": [
+            "Python",
+            "PCR",
+            "Flow Cytometry",
+            "Sequencing",
+            "Cell Biology",
+            "Molecular Biology",
+            "Research Methodology",
+            "Biochemistry",
+            "ELISA",
+            "Statistics",
+            "Cloning",
+            "Western Blotting",
+            "Bioinformatics",
+            "Genetics",
+            "R",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Medical Sciences": {
+          "core_skills": [
+            "Anatomy",
+            "Physiology",
+            "Pathology",
+            "Clinical Methods"
+          ],
+          "specialized_skills": [
+            "Biostatistics",
+            "SPSS",
+            "Epidemiology",
+            "Clinical Research"
+          ],
+          "tools": [
+            "Diagnostic Equipment",
+            "Medical Imaging"
+          ],
+          "all_required_skills": [
+            "Epidemiology",
+            "SPSS",
+            "Physiology",
+            "Diagnostic Equipment",
+            "Anatomy",
+            "Research Methodology",
+            "Pathology",
+            "Clinical Methods",
+            "Statistics",
+            "Clinical Research",
+            "Medical Imaging",
+            "Biostatistics",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Dental Sciences": {
+          "core_skills": [
+            "Oral Anatomy",
+            "Dental Materials",
+            "Periodontology"
+          ],
+          "specialized_skills": [
+            "Clinical Skills",
+            "Radiography",
+            "Dental Surgery"
+          ],
+          "tools": [
+            "Dental Equipment",
+            "CAD/CAM"
+          ],
+          "all_required_skills": [
+            "Oral Anatomy",
+            "Dental Equipment",
+            "Periodontology",
+            "Research Methodology",
+            "Clinical Skills",
+            "Radiography",
+            "CAD/CAM",
+            "Statistics",
+            "Dental Surgery",
+            "Dental Materials",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Nursing": {
+          "core_skills": [
+            "Patient Care",
+            "Clinical Nursing",
+            "Community Health"
+          ],
+          "specialized_skills": [
+            "Healthcare Management",
+            "Nursing Research",
+            "SPSS"
+          ],
+          "tools": [
+            "Patient Monitoring Systems"
+          ],
+          "all_required_skills": [
+            "SPSS",
+            "Healthcare Management",
+            "Patient Care",
+            "Clinical Nursing",
+            "Community Health",
+            "Research Methodology",
+            "Nursing Research",
+            "Statistics",
+            "Patient Monitoring Systems",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Pharmacy": {
+          "core_skills": [
+            "Pharmaceutical Chemistry",
+            "Pharmacology",
+            "Pharmaceutics"
+          ],
+          "specialized_skills": [
+            "Drug Analysis",
+            "HPLC",
+            "Drug Formulation",
+            "Clinical Pharmacy"
+          ],
+          "tools": [
+            "Analytical Instruments",
+            "Drug Testing"
+          ],
+          "all_required_skills": [
+            "Pharmacology",
+            "Drug Analysis",
+            "Clinical Pharmacy",
+            "Drug Formulation",
+            "Analytical Instruments",
+            "Research Methodology",
+            "Drug Testing",
+            "Pharmaceutics",
+            "Pharmaceutical Chemistry",
+            "Statistics",
+            "HPLC",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Ayurveda & Traditional Medicine": {
+          "core_skills": [
+            "Ayurvedic Principles",
+            "Herbal Medicine",
+            "Traditional Diagnosis"
+          ],
+          "specialized_skills": [
+            "Pharmacognosy",
+            "Clinical Practice",
+            "Research Methodology"
+          ],
+          "tools": [
+            "Traditional Instruments"
+          ],
+          "all_required_skills": [
+            "Pharmacognosy",
+            "Research Methodology",
+            "Clinical Practice",
+            "Traditional Instruments",
+            "Statistics",
+            "Traditional Diagnosis",
+            "Ayurvedic Principles",
+            "Herbal Medicine",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Veterinary Sciences": {
+          "core_skills": [
+            "Veterinary Medicine",
+            "Animal Anatomy",
+            "Pathology"
+          ],
+          "specialized_skills": [
+            "Surgery",
+            "Clinical Skills",
+            "Diagnostics"
+          ],
+          "tools": [
+            "Veterinary Equipment"
+          ],
+          "all_required_skills": [
+            "Diagnostics",
+            "Animal Anatomy",
+            "Surgery",
+            "Research Methodology",
+            "Pathology",
+            "Clinical Skills",
+            "Statistics",
+            "Veterinary Equipment",
+            "Veterinary Medicine",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Agricultural Sciences": {
+      "specialties": {
+        "Agriculture": {
+          "core_skills": [
+            "Agronomy",
+            "Soil Science",
+            "Plant Breeding",
+            "Crop Science"
+          ],
+          "specialized_skills": [
+            "GIS",
+            "Remote Sensing",
+            "Statistical Analysis",
+            "R",
+            "SPSS"
+          ],
+          "tools": [
+            "Field Equipment",
+            "Lab Instruments"
+          ],
+          "all_required_skills": [
+            "Field Equipment",
+            "SPSS",
+            "Statistical Analysis",
+            "Soil Science",
+            "GIS",
+            "Remote Sensing",
+            "Research Methodology",
+            "Statistics",
+            "Lab Instruments",
+            "Plant Breeding",
+            "Crop Science",
+            "Agronomy",
+            "R",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Food Science & Technology": {
+          "core_skills": [
+            "Food Chemistry",
+            "Food Microbiology",
+            "Food Processing"
+          ],
+          "specialized_skills": [
+            "HPLC",
+            "Sensory Analysis",
+            "Quality Control",
+            "Statistical Analysis"
+          ],
+          "tools": [
+            "Food Testing Equipment"
+          ],
+          "all_required_skills": [
+            "Food Microbiology",
+            "Statistical Analysis",
+            "Quality Control",
+            "Research Methodology",
+            "Food Chemistry",
+            "Food Testing Equipment",
+            "Statistics",
+            "Sensory Analysis",
+            "HPLC",
+            "Food Processing",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Forestry": {
+          "core_skills": [
+            "Forest Management",
+            "Ecology",
+            "Silviculture"
+          ],
+          "specialized_skills": [
+            "GIS",
+            "Remote Sensing",
+            "Statistical Analysis"
+          ],
+          "tools": [
+            "Forest Survey Equipment"
+          ],
+          "all_required_skills": [
+            "Forest Survey Equipment",
+            "Statistical Analysis",
+            "GIS",
+            "Remote Sensing",
+            "Research Methodology",
+            "Silviculture",
+            "Statistics",
+            "Ecology",
+            "Forest Management",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Fisheries": {
+          "core_skills": [
+            "Aquaculture",
+            "Fish Biology",
+            "Aquatic Ecology"
+          ],
+          "specialized_skills": [
+            "Water Quality Analysis",
+            "Statistical Analysis"
+          ],
+          "tools": [
+            "Aquaculture Equipment"
+          ],
+          "all_required_skills": [
+            "Water Quality Analysis",
+            "Aquaculture Equipment",
+            "Statistical Analysis",
+            "Research Methodology",
+            "Statistics",
+            "Aquaculture",
+            "Aquatic Ecology",
+            "Fish Biology",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Social Sciences": {
+      "specialties": {
+        "Economics": {
+          "core_skills": [
+            "Microeconomics",
+            "Macroeconomics",
+            "Econometrics",
+            "Statistics"
+          ],
+          "specialized_skills": [
+            "STATA",
+            "R",
+            "Python",
+            "EViews",
+            "SAS",
+            "Time Series Analysis"
+          ],
+          "tools": [
+            "Excel",
+            "LaTeX",
+            "MATLAB"
+          ],
+          "all_required_skills": [
+            "Python",
+            "EViews",
+            "SAS",
+            "STATA",
+            "MATLAB",
+            "Research Methodology",
+            "R",
+            "LaTeX",
+            "Statistics",
+            "Macroeconomics",
+            "Time Series Analysis",
+            "Microeconomics",
+            "Econometrics",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Political Science": {
+          "core_skills": [
+            "Political Theory",
+            "Comparative Politics",
+            "Research Methods"
+          ],
+          "specialized_skills": [
+            "Qualitative Analysis",
+            "SPSS",
+            "NVivo",
+            "Discourse Analysis"
+          ],
+          "tools": [
+            "Survey Tools",
+            "Data Collection"
+          ],
+          "all_required_skills": [
+            "Qualitative Analysis",
+            "SPSS",
+            "Discourse Analysis",
+            "NVivo",
+            "Survey Tools",
+            "Data Collection",
+            "Research Methodology",
+            "Research Methods",
+            "Statistics",
+            "Comparative Politics",
+            "Political Theory",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Sociology": {
+          "core_skills": [
+            "Social Theory",
+            "Research Methods",
+            "Social Statistics"
+          ],
+          "specialized_skills": [
+            "SPSS",
+            "R",
+            "Qualitative Research",
+            "Survey Methods"
+          ],
+          "tools": [
+            "NVivo",
+            "ATLAS.ti"
+          ],
+          "all_required_skills": [
+            "SPSS",
+            "Social Statistics",
+            "NVivo",
+            "Research Methodology",
+            "Research Methods",
+            "Survey Methods",
+            "Statistics",
+            "Social Theory",
+            "ATLAS.ti",
+            "R",
+            "Technical Writing",
+            "Qualitative Research",
+            "Excel"
+          ]
+        },
+        "Psychology": {
+          "core_skills": [
+            "Research Methods",
+            "Statistics",
+            "Experimental Design"
+          ],
+          "specialized_skills": [
+            "SPSS",
+            "R",
+            "Psychometric Testing",
+            "Clinical Assessment"
+          ],
+          "tools": [
+            "E-Prime",
+            "PsychoPy"
+          ],
+          "all_required_skills": [
+            "Experimental Design",
+            "Excel",
+            "PsychoPy",
+            "SPSS",
+            "E-Prime",
+            "Research Methodology",
+            "Clinical Assessment",
+            "Statistics",
+            "Psychometric Testing",
+            "R",
+            "Technical Writing",
+            "Research Methods"
+          ]
+        },
+        "Anthropology": {
+          "core_skills": [
+            "Ethnography",
+            "Cultural Analysis",
+            "Research Methods"
+          ],
+          "specialized_skills": [
+            "Qualitative Analysis",
+            "GIS",
+            "Field Methods"
+          ],
+          "tools": [
+            "NVivo",
+            "ATLAS.ti"
+          ],
+          "all_required_skills": [
+            "Qualitative Analysis",
+            "Cultural Analysis",
+            "GIS",
+            "NVivo",
+            "Research Methodology",
+            "Research Methods",
+            "Statistics",
+            "ATLAS.ti",
+            "Ethnography",
+            "Field Methods",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Geography": {
+          "core_skills": [
+            "Physical Geography",
+            "Human Geography",
+            "Cartography"
+          ],
+          "specialized_skills": [
+            "GIS",
+            "Remote Sensing",
+            "ArcGIS",
+            "QGIS",
+            "Spatial Analysis"
+          ],
+          "tools": [
+            "GPS",
+            "Satellite Imagery"
+          ],
+          "all_required_skills": [
+            "Cartography",
+            "QGIS",
+            "Human Geography",
+            "GIS",
+            "Remote Sensing",
+            "ArcGIS",
+            "Research Methodology",
+            "Physical Geography",
+            "Spatial Analysis",
+            "Statistics",
+            "Satellite Imagery",
+            "GPS",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Humanities & Languages": {
+      "specialties": {
+        "Languages & Literature": {
+          "core_skills": [
+            "Literary Theory",
+            "Critical Analysis",
+            "Research Methods"
+          ],
+          "specialized_skills": [
+            "Textual Analysis",
+            "Translation",
+            "Digital Humanities"
+          ],
+          "tools": [
+            "LaTeX",
+            "Bibliography Management"
+          ],
+          "all_required_skills": [
+            "Literary Theory",
+            "Bibliography Management",
+            "Translation",
+            "Textual Analysis",
+            "Research Methodology",
+            "Research Methods",
+            "LaTeX",
+            "Critical Analysis",
+            "Statistics",
+            "Digital Humanities",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Philosophy": {
+          "core_skills": [
+            "Logic",
+            "Ethics",
+            "Epistemology",
+            "Metaphysics"
+          ],
+          "specialized_skills": [
+            "Critical Thinking",
+            "Argumentation",
+            "Research Methods"
+          ],
+          "tools": [
+            "LaTeX",
+            "Reference Management"
+          ],
+          "all_required_skills": [
+            "Argumentation",
+            "Ethics",
+            "Epistemology",
+            "Research Methodology",
+            "Research Methods",
+            "LaTeX",
+            "Logic",
+            "Statistics",
+            "Critical Thinking",
+            "Reference Management",
+            "Metaphysics",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "History": {
+          "core_skills": [
+            "Historical Research",
+            "Archival Methods",
+            "Historiography"
+          ],
+          "specialized_skills": [
+            "Digital History",
+            "Database Management",
+            "GIS"
+          ],
+          "tools": [
+            "Digital Archives",
+            "Reference Management"
+          ],
+          "all_required_skills": [
+            "Digital History",
+            "GIS",
+            "Database Management",
+            "Archival Methods",
+            "Research Methodology",
+            "Digital Archives",
+            "Historical Research",
+            "Statistics",
+            "Historiography",
+            "Reference Management",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Art & Culture": {
+          "core_skills": [
+            "Art History",
+            "Cultural Theory",
+            "Aesthetic Analysis"
+          ],
+          "specialized_skills": [
+            "Digital Archiving",
+            "Curation",
+            "Cultural Documentation"
+          ],
+          "tools": [
+            "Photography",
+            "Multimedia"
+          ],
+          "all_required_skills": [
+            "Aesthetic Analysis",
+            "Cultural Documentation",
+            "Digital Archiving",
+            "Research Methodology",
+            "Curation",
+            "Statistics",
+            "Cultural Theory",
+            "Photography",
+            "Multimedia",
+            "Art History",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Religious Studies": {
+          "core_skills": [
+            "Religious Theory",
+            "Comparative Religion",
+            "Textual Analysis"
+          ],
+          "specialized_skills": [
+            "Sanskrit",
+            "Ancient Languages",
+            "Manuscript Study"
+          ],
+          "tools": [
+            "Digital Archives"
+          ],
+          "all_required_skills": [
+            "Religious Theory",
+            "Textual Analysis",
+            "Research Methodology",
+            "Digital Archives",
+            "Statistics",
+            "Ancient Languages",
+            "Comparative Religion",
+            "Manuscript Study",
+            "Sanskrit",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Commerce & Management": {
+      "specialties": {
+        "Management": {
+          "core_skills": [
+            "Management Theory",
+            "Business Strategy",
+            "Organizational Behavior"
+          ],
+          "specialized_skills": [
+            "SPSS",
+            "Excel",
+            "Financial Modeling",
+            "Data Analysis"
+          ],
+          "tools": [
+            "Business Analytics Tools",
+            "ERP Systems"
+          ],
+          "all_required_skills": [
+            "Organizational Behavior",
+            "SPSS",
+            "ERP Systems",
+            "Research Methodology",
+            "Business Strategy",
+            "Financial Modeling",
+            "Data Analysis",
+            "Statistics",
+            "Management Theory",
+            "Business Analytics Tools",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Finance": {
+          "core_skills": [
+            "Financial Analysis",
+            "Corporate Finance",
+            "Investment Analysis"
+          ],
+          "specialized_skills": [
+            "Excel",
+            "Python",
+            "R",
+            "STATA",
+            "SAS",
+            "Econometrics"
+          ],
+          "tools": [
+            "Bloomberg Terminal",
+            "Financial Databases"
+          ],
+          "all_required_skills": [
+            "Python",
+            "SAS",
+            "Corporate Finance",
+            "STATA",
+            "Investment Analysis",
+            "Research Methodology",
+            "Econometrics",
+            "Bloomberg Terminal",
+            "Statistics",
+            "Financial Analysis",
+            "Financial Databases",
+            "R",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Commerce": {
+          "core_skills": [
+            "Accounting",
+            "Taxation",
+            "Business Law"
+          ],
+          "specialized_skills": [
+            "Tally",
+            "Excel",
+            "Accounting Software",
+            "Statistical Analysis"
+          ],
+          "tools": [
+            "ERP",
+            "Financial Software"
+          ],
+          "all_required_skills": [
+            "Business Law",
+            "Statistical Analysis",
+            "Tally",
+            "Research Methodology",
+            "Statistics",
+            "ERP",
+            "Accounting Software",
+            "Accounting",
+            "Financial Software",
+            "Technical Writing",
+            "Taxation",
+            "Excel"
+          ]
+        },
+        "Marketing": {
+          "core_skills": [
+            "Marketing Theory",
+            "Consumer Behavior",
+            "Research Methods"
+          ],
+          "specialized_skills": [
+            "SPSS",
+            "R",
+            "Excel",
+            "Google Analytics",
+            "Survey Analysis"
+          ],
+          "tools": [
+            "Marketing Analytics",
+            "CRM Systems"
+          ],
+          "all_required_skills": [
+            "SPSS",
+            "Consumer Behavior",
+            "Marketing Analytics",
+            "Research Methodology",
+            "Research Methods",
+            "Marketing Theory",
+            "Statistics",
+            "Survey Analysis",
+            "CRM Systems",
+            "R",
+            "Technical Writing",
+            "Google Analytics",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Law & Legal Studies": {
+      "specialties": {
+        "Law": {
+          "core_skills": [
+            "Legal Research",
+            "Legal Writing",
+            "Case Analysis"
+          ],
+          "specialized_skills": [
+            "Legal Databases",
+            "Research Methodology",
+            "Legal Drafting"
+          ],
+          "tools": [
+            "Manupatra",
+            "SCC Online",
+            "Westlaw"
+          ],
+          "all_required_skills": [
+            "Manupatra",
+            "Legal Writing",
+            "SCC Online",
+            "Research Methodology",
+            "Statistics",
+            "Westlaw",
+            "Legal Databases",
+            "Legal Research",
+            "Case Analysis",
+            "Legal Drafting",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Criminology & Forensics": {
+          "core_skills": [
+            "Forensic Science",
+            "Criminal Investigation",
+            "Evidence Analysis"
+          ],
+          "specialized_skills": [
+            "DNA Analysis",
+            "Digital Forensics",
+            "Statistical Analysis"
+          ],
+          "tools": [
+            "Forensic Equipment",
+            "Lab Instruments"
+          ],
+          "all_required_skills": [
+            "Forensic Science",
+            "Criminal Investigation",
+            "Evidence Analysis",
+            "Statistical Analysis",
+            "Research Methodology",
+            "Statistics",
+            "Forensic Equipment",
+            "Lab Instruments",
+            "Digital Forensics",
+            "DNA Analysis",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Education": {
+      "specialties": {
+        "Education": {
+          "core_skills": [
+            "Educational Theory",
+            "Pedagogy",
+            "Research Methods"
+          ],
+          "specialized_skills": [
+            "SPSS",
+            "Qualitative Analysis",
+            "Curriculum Design"
+          ],
+          "tools": [
+            "Learning Management Systems",
+            "Educational Technology"
+          ],
+          "all_required_skills": [
+            "Qualitative Analysis",
+            "SPSS",
+            "Educational Theory",
+            "Pedagogy",
+            "Research Methodology",
+            "Research Methods",
+            "Educational Technology",
+            "Statistics",
+            "Learning Management Systems",
+            "Curriculum Design",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Library & Information Science": {
+          "core_skills": [
+            "Information Management",
+            "Library Science",
+            "Cataloguing"
+          ],
+          "specialized_skills": [
+            "Database Management",
+            "Digital Libraries",
+            "Information Retrieval"
+          ],
+          "tools": [
+            "Library Management Software"
+          ],
+          "all_required_skills": [
+            "Cataloguing",
+            "Library Management Software",
+            "Information Management",
+            "Database Management",
+            "Research Methodology",
+            "Statistics",
+            "Digital Libraries",
+            "Library Science",
+            "Information Retrieval",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Environmental Sciences": {
+      "specialties": {
+        "Environmental Sciences": {
+          "core_skills": [
+            "Environmental Chemistry",
+            "Ecology",
+            "Environmental Impact Assessment"
+          ],
+          "specialized_skills": [
+            "GIS",
+            "Remote Sensing",
+            "Statistical Analysis",
+            "R",
+            "Python"
+          ],
+          "tools": [
+            "Water Quality Testing",
+            "Air Quality Monitoring"
+          ],
+          "all_required_skills": [
+            "Python",
+            "Statistical Analysis",
+            "Water Quality Testing",
+            "GIS",
+            "Remote Sensing",
+            "Research Methodology",
+            "Statistics",
+            "Ecology",
+            "Air Quality Monitoring",
+            "Environmental Chemistry",
+            "Environmental Impact Assessment",
+            "R",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Architecture & Planning": {
+      "specialties": {
+        "Architecture": {
+          "core_skills": [
+            "Architectural Design",
+            "Building Technology",
+            "Construction Management"
+          ],
+          "specialized_skills": [
+            "AutoCAD",
+            "Revit",
+            "SketchUp",
+            "3D Modeling",
+            "BIM"
+          ],
+          "tools": [
+            "Rendering Software",
+            "Structural Analysis"
+          ],
+          "all_required_skills": [
+            "BIM",
+            "Structural Analysis",
+            "SketchUp",
+            "Research Methodology",
+            "AutoCAD",
+            "Architectural Design",
+            "Statistics",
+            "3D Modeling",
+            "Revit",
+            "Construction Management",
+            "Building Technology",
+            "Rendering Software",
+            "Technical Writing",
+            "Excel"
+          ]
+        },
+        "Planning": {
+          "core_skills": [
+            "Urban Planning",
+            "Regional Planning",
+            "Land Use Planning"
+          ],
+          "specialized_skills": [
+            "GIS",
+            "ArcGIS",
+            "QGIS",
+            "Urban Design Software"
+          ],
+          "tools": [
+            "Planning Software",
+            "Survey Tools"
+          ],
+          "all_required_skills": [
+            "Urban Planning",
+            "QGIS",
+            "Regional Planning",
+            "GIS",
+            "Survey Tools",
+            "ArcGIS",
+            "Research Methodology",
+            "Statistics",
+            "Urban Design Software",
+            "Planning Software",
+            "Land Use Planning",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Indian Knowledge Systems": {
+      "specialties": {
+        "Traditional Knowledge": {
+          "core_skills": [
+            "Sanskrit",
+            "Ancient Texts",
+            "Traditional Methods"
+          ],
+          "specialized_skills": [
+            "Manuscript Study",
+            "Textual Analysis",
+            "Digital Humanities"
+          ],
+          "tools": [
+            "Digital Archives",
+            "Translation Tools"
+          ],
+          "all_required_skills": [
+            "Ancient Texts",
+            "Manuscript Study",
+            "Translation Tools",
+            "Textual Analysis",
+            "Research Methodology",
+            "Digital Archives",
+            "Statistics",
+            "Digital Humanities",
+            "Traditional Methods",
+            "Sanskrit",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Media & Communication": {
+      "specialties": {
+        "Mass Communication": {
+          "core_skills": [
+            "Communication Theory",
+            "Media Studies",
+            "Journalism"
+          ],
+          "specialized_skills": [
+            "Content Analysis",
+            "Qualitative Research",
+            "SPSS",
+            "Media Production"
+          ],
+          "tools": [
+            "Video Editing",
+            "Adobe Suite",
+            "Audio Production"
+          ],
+          "all_required_skills": [
+            "Content Analysis",
+            "SPSS",
+            "Adobe Suite",
+            "Media Studies",
+            "Research Methodology",
+            "Qualitative Research",
+            "Audio Production",
+            "Statistics",
+            "Media Production",
+            "Video Editing",
+            "Communication Theory",
+            "Technical Writing",
+            "Journalism",
+            "Excel"
+          ]
+        }
+      }
+    },
+    "Interdisciplinary Studies": {
+      "specialties": {
+        "Interdisciplinary": {
+          "core_skills": [
+            "Research Methodology",
+            "Interdisciplinary Theory",
+            "Systems Thinking"
+          ],
+          "specialized_skills": [
+            "Python",
+            "R",
+            "Data Analysis",
+            "Qualitative Methods"
+          ],
+          "tools": [
+            "Various Domain-Specific Tools"
+          ],
+          "all_required_skills": [
+            "Python",
+            "Various Domain-Specific Tools",
+            "Research Methodology",
+            "Data Analysis",
+            "Statistics",
+            "Interdisciplinary Theory",
+            "Qualitative Methods",
+            "Systems Thinking",
+            "R",
+            "Technical Writing",
+            "Excel"
+          ]
+        }
+      }
+    }
+  }
+}

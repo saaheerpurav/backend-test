@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  mentoredge-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mentoredge-backend
+    ports:
+      - "0.0.0.0:5001:5001"
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      # Supabase environment variables (set these in your .env file)
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      # Payment gateway
+      - RAZORPAY_KEY_ID=${RAZORPAY_KEY_ID}
+      - RAZORPAY_KEY_SECRET=${RAZORPAY_KEY_SECRET}
+
+      # Rate limiting
+      - RATE_LIMIT_WINDOW_MS=${RATE_LIMIT_WINDOW_MS:-900000}
+      - RATE_LIMIT_MAX_REQUESTS=${RATE_LIMIT_MAX_REQUESTS:-100}
+      # CORS
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS}
+      # Twilio Video
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - TWILIO_API_KEY=${TWILIO_API_KEY}
+      - TWILIO_API_SECRET=${TWILIO_API_SECRET}
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - mentoredge-network
+
+networks:
+  mentoredge-network:
+    driver: bridge

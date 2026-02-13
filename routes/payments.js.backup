@@ -1,0 +1,593 @@
+const express = require('express');
+const Razorpay = require('razorpay');
+const crypto = require('crypto');
+const { supabase } = require('../config/supabase');
+const { paymentSchemas } = require('../validation/schemas');
+const { authenticateToken } = require('../middleware/auth');
+const router = express.Router();
+
+// Initialize Razorpay
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET
+});
+
+// Apply authentication middleware to all payment routes
+router.use(authenticateToken);
+
+/**
+ * @route   POST /api/payments/create-order
+ * @desc    Create Razorpay order
+ * @access  Private
+ */
+router.post('/create-order', async (req, res, next) => {
+  try {
+    const { error: validationError, value } = paymentSchemas.createOrder.validate(req.body);
+    if (validationError) {
+      return res.status(400).json({
+        success: false,
+        error: validationError.details[0].message
+      });
+    }
+
+    const { amount, currency = 'INR', receipt, notes } = value;
+
+    const orderOptions = {
+      amount: Math.round(amount * 100), // Convert to paise
+      currency,
+      receipt: receipt || `order_${Date.now()}`,
+      notes: notes || {}
+    };
+
+    const order = await razorpay.orders.create(orderOptions);
+
+    // Store order in database
+    const { error: dbError } = await supabase
+      .from('payment_orders')
+      .insert({
+        id: order.id,
+        user_id: req.userId,
+        amount: amount,
+        currency: order.currency,
+        status: order.status,
+        receipt: order.receipt,
+        notes: order.notes,
+        created_at: new Date().toISOString()
+      });
+
+    if (dbError) {
+      console.error('Error storing order:', dbError);
+    }
+
+    res.json({
+      success: true,
+      data: { order }
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   POST /api/payments/verify
+ * @desc    Verify Razorpay payment
+ * @access  Private
+ */
+router.post('/verify', async (req, res, next) => {
+  try {
+    console.log('🔍 Payment verification request body:', req.body);
+    const { error: validationError, value } = paymentSchemas.verifyPayment.validate(req.body);
+    if (validationError) {
+      console.error('❌ Validation error:', validationError.details[0].message);
+      return res.status(400).json({
+        success: false,
+        error: validationError.details[0].message
+      });
+    }
+
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, planId } = value;
+
+    // Always verify signature for production
+    // Only allow bypass in development with explicit flag
+    const isDevelopmentBypass = process.env.NODE_ENV === 'development' && 
+                               process.env.ALLOW_PAYMENT_BYPASS === 'true' &&
+                               razorpay_signature === 'simulated_signature';
+
+    if (!isDevelopmentBypass) {
+      // Verify signature for real payments
+      const body = razorpay_order_id + "|" + razorpay_payment_id;
+      const expectedSignature = crypto
+        .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+        .update(body.toString())
+        .digest('hex');
+
+      if (expectedSignature !== razorpay_signature) {
+        console.error('❌ Invalid payment signature');
+        return res.status(400).json({
+          success: false,
+          error: 'Invalid payment signature'
+        });
+      }
+    } else {
+      console.log('⚠️ Development bypass enabled - THIS SHOULD NOT BE USED IN PRODUCTION');
+    }
+
+    // Fetch payment details from Razorpay
+    let payment;
+    try {
+      if (!isDevelopmentBypass) {
+        payment = await razorpay.payments.fetch(razorpay_payment_id);
+        console.log('✅ Fetched payment from Razorpay:', { 
+          id: payment.id, 
+          status: payment.status, 
+          amount: payment.amount 
+        });
+      } else {
+        // Only for development with explicit bypass
+        payment = {
+          id: razorpay_payment_id,
+          amount: 49900, // Amount in paise (₹499)
+          currency: 'INR',
+          method: 'card',
+          status: 'captured',
+          created_at: Math.floor(Date.now() / 1000)
+        };
+        console.log('⚠️ Using simulated payment data (DEV ONLY):', payment);
+      }
+    } catch (error) {
+      console.error('❌ Error fetching payment from Razorpay:', error);
+      return res.status(400).json({
+        success: false,
+        error: 'Payment not found or invalid'
+      });
+    }
+
+    // Validate payment status
+    if (payment.status !== 'captured' && payment.status !== 'authorized') {
+      console.error('❌ Payment not successful. Status:', payment.status);
+      return res.status(400).json({
+        success: false,
+        error: 'Payment was not successful'
+      });
+    }
+
+    // Get plan details to verify amount
+    const planPrices = {
+      monthly: 49900, // ₹499 in paise
+      yearly: 299900, // ₹2999 in paise  
+      lifetime: 999900 // ₹9999 in paise
+    };
+
+    const expectedAmount = planPrices[planId];
+    if (!expectedAmount) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid plan ID'
+      });
+    }
+
+    // Verify payment amount matches plan price
+    if (payment.amount !== expectedAmount) {
+      console.error('❌ Payment amount mismatch. Expected:', expectedAmount, 'Received:', payment.amount);
+      return res.status(400).json({
+        success: false,
+        error: 'Payment amount does not match plan price'
+      });
+    }
+
+    // All validations passed - now process the successful payment
+    console.log('✅ Payment validation successful, processing...');
+
+    // Update order status in database
+    const { error: updateError } = await supabase
+      .from('payment_orders')
+      .update({
+        payment_id: razorpay_payment_id,
+        status: 'paid',
+        payment_method: payment.method,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', razorpay_order_id);
+
+    if (updateError) {
+      console.error('Error updating order:', updateError);
+      return res.status(500).json({
+        success: false,
+        error: 'Failed to update order status'
+      });
+    }
+
+    // Store payment record
+    const { error: paymentError } = await supabase
+      .from('payments')
+      .insert({
+        id: razorpay_payment_id,
+        order_id: razorpay_order_id,
+        user_id: req.userId,
+        amount: payment.amount / 100, // Convert from paise
+        currency: payment.currency,
+        method: payment.method,
+        status: payment.status,
+        created_at: new Date().toISOString()
+      });
+
+    if (paymentError) {
+      console.error('Error storing payment:', paymentError);
+      return res.status(500).json({
+        success: false,
+        error: 'Failed to store payment record'
+      });
+    }
+
+    // ONLY activate subscription after all validations and payment storage succeed
+    try {
+      await activateSubscription(req.userId, planId, razorpay_payment_id);
+      console.log('✅ Subscription activated successfully for user:', req.userId);
+    } catch (subscriptionError) {
+      console.error('❌ Error activating subscription:', subscriptionError);
+      return res.status(500).json({
+        success: false,
+        error: 'Payment processed but subscription activation failed'
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Payment verified successfully',
+      data: {
+        payment_id: razorpay_payment_id,
+        order_id: razorpay_order_id,
+        status: 'verified'
+      }
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   GET /api/payments/orders
+ * @desc    Get user's payment orders
+ * @access  Private
+ */
+router.get('/orders', async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const { page = 1, limit = 10, status } = req.query;
+    const offset = (page - 1) * limit;
+
+    let query = supabase
+      .from('payment_orders')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + limit - 1);
+
+    if (status) {
+      query = query.eq('status', status);
+    }
+
+    const { data: orders, error } = await query;
+
+    if (error) {
+      throw error;
+    }
+
+    const { count } = await supabase
+      .from('payment_orders')
+      .select('*', { count: 'exact', head: true })
+      .eq('user_id', userId);
+
+    res.json({
+      success: true,
+      data: {
+        orders,
+        pagination: {
+          page: parseInt(page),
+          limit: parseInt(limit),
+          total: count || 0,
+          totalPages: Math.ceil((count || 0) / limit)
+        }
+      }
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   GET /api/payments/order/:id
+ * @desc    Get specific order details
+ * @access  Private
+ */
+router.get('/order/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const userId = req.userId;
+
+    const { data: order, error } = await supabase
+      .from('payment_orders')
+      .select(`
+        *,
+        payments (*)
+      `)
+      .eq('id', id)
+      .eq('user_id', userId)
+      .single();
+
+    if (error) {
+      if (error.code === 'PGRST116') {
+        return res.status(404).json({
+          success: false,
+          error: 'Order not found'
+        });
+      }
+      throw error;
+    }
+
+    res.json({
+      success: true,
+      data: { order }
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   POST /api/payments/webhook
+ * @desc    Handle Razorpay payment webhooks
+ * @access  Public (Webhook)
+ */
+router.post('/webhook', async (req, res, next) => {
+  try {
+    const signature = req.headers['x-razorpay-signature'];
+    const payload = JSON.stringify(req.body);
+
+    // Verify webhook signature
+    const expectedSignature = crypto
+      .createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET)
+      .update(payload)
+      .digest('hex');
+
+    if (signature !== expectedSignature) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid webhook signature'
+      });
+    }
+
+    const event = req.body.event;
+    const paymentData = req.body.payload.payment.entity;
+
+    switch (event) {
+      case 'payment.captured':
+        await handlePaymentCaptured(paymentData);
+        break;
+      case 'payment.failed':
+        await handlePaymentFailed(paymentData);
+        break;
+      case 'order.paid':
+        await handleOrderPaid(req.body.payload.order.entity);
+        break;
+      default:
+        console.log(`Unhandled webhook event: ${event}`);
+    }
+
+    res.json({ success: true });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   GET /api/payments/subscription
+ * @desc    Get user's current subscription
+ * @access  Private
+ */
+router.get('/subscription', async (req, res, next) => {
+  try {
+    const userId = req.userId;
+
+    const { data: subscription, error } = await supabase
+      .from('user_subscriptions')
+      .select('*')
+      .eq('user_id', userId)
+      .single();
+
+    if (error && error.code !== 'PGRST116') {
+      throw error;
+    }
+
+    res.json({
+      success: true,
+      data: subscription || null
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   GET /api/payments/transactions
+ * @desc    Get user's payment transactions
+ * @access  Private
+ */
+router.get('/transactions', async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const { page = 1, limit = 10 } = req.query;
+    const offset = (page - 1) * limit;
+
+    const { data: transactions, error } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .range(offset, offset + limit - 1);
+
+    if (error) {
+      throw error;
+    }
+
+    res.json({
+      success: true,
+      data: transactions || []
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Webhook handler functions
+async function handlePaymentCaptured(paymentData) {
+  try {
+    // Update payment status
+    const { error } = await supabase
+      .from('payments')
+      .upsert({
+        id: paymentData.id,
+        order_id: paymentData.order_id,
+        amount: paymentData.amount / 100,
+        currency: paymentData.currency,
+        method: paymentData.method,
+        status: 'captured',
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) {
+      console.error('Error updating captured payment:', error);
+    }
+
+    // Update order status
+    await supabase
+      .from('payment_orders')
+      .update({
+        status: 'paid',
+        payment_id: paymentData.id,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', paymentData.order_id);
+
+  } catch (error) {
+    console.error('Error handling payment captured:', error);
+  }
+}
+
+async function handlePaymentFailed(paymentData) {
+  try {
+    // Update payment status
+    const { error } = await supabase
+      .from('payments')
+      .upsert({
+        id: paymentData.id,
+        order_id: paymentData.order_id,
+        amount: paymentData.amount / 100,
+        currency: paymentData.currency,
+        method: paymentData.method,
+        status: 'failed',
+        error_code: paymentData.error_code,
+        error_description: paymentData.error_description,
+        updated_at: new Date().toISOString()
+      });
+
+    if (error) {
+      console.error('Error updating failed payment:', error);
+    }
+
+    // Update order status
+    await supabase
+      .from('payment_orders')
+      .update({
+        status: 'failed',
+        payment_id: paymentData.id,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', paymentData.order_id);
+
+  } catch (error) {
+    console.error('Error handling payment failed:', error);
+  }
+}
+
+async function handleOrderPaid(orderData) {
+  try {
+    // Update order status
+    await supabase
+      .from('payment_orders')
+      .update({
+        status: 'paid',
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', orderData.id);
+
+  } catch (error) {
+    console.error('Error handling order paid:', error);
+  }
+}
+
+// Add subscription activation function
+async function activateSubscription(userId, planId, transactionId) {
+  try {
+    // SECURITY: Verify that the transaction actually exists and is successful
+    const { data: payment, error: paymentError } = await supabase
+      .from('payments')
+      .select('*')
+      .eq('id', transactionId)
+      .eq('user_id', userId)
+      .eq('status', 'captured')
+      .single();
+
+    if (paymentError || !payment) {
+      console.error('❌ Cannot activate subscription: No valid payment found for transaction:', transactionId);
+      throw new Error('Cannot activate subscription without valid payment');
+    }
+
+    console.log('✅ Payment verified for subscription activation:', payment.id);
+
+    const startDate = new Date();
+    const endDate = new Date();
+    
+    // Calculate end date based on plan
+    if (planId === 'monthly') {
+      endDate.setMonth(endDate.getMonth() + 1);
+    } else if (planId === 'yearly') {
+      endDate.setFullYear(endDate.getFullYear() + 1);
+    } else if (planId === 'lifetime') {
+      endDate.setFullYear(endDate.getFullYear() + 100);
+    }
+
+    // Upsert subscription - only after payment verification
+    const { error } = await supabase
+      .from('user_subscriptions')
+      .upsert({
+        user_id: userId,
+        plan_id: planId,
+        status: 'active',
+        started_at: startDate.toISOString(),
+        expires_at: endDate.toISOString(),
+        transaction_id: transactionId
+      }, {
+        onConflict: 'user_id'
+      });
+
+    if (error) {
+      console.error('Error activating subscription:', error);
+      throw error;
+    }
+
+    console.log('✅ Subscription activated successfully for user:', userId, 'with payment:', transactionId);
+  } catch (error) {
+    console.error('❌ Failed to activate subscription:', error);
+    throw error;
+  }
+}
+
+module.exports = router;

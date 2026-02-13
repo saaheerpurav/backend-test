@@ -1,0 +1,22 @@
+npm warn cli npm v11.4.2 does not support Node.js v20.12.2. This version of npm supports the following node versions: `^20.17.0 || >=22.9.0`. You can find the latest version at https://nodejs.org/.
+PASS __tests__/unit/openaiService.test.js
+  OpenAI Service
+    isOpenAIConfigured
+      √ should return true when API key is set (4 ms)
+    generateChatCompletion
+      √ should call OpenAI with correct parameters (1 ms)
+      √ should handle API errors gracefully (17 ms)
+    generateAcademicResponse
+      √ should include system prompt for academic context (3 ms)
+    validateResearchTopic
+      √ should return validation feedback for topic (2 ms)
+    generateHypotheses
+      √ should generate hypotheses for research area (2 ms)
+    generateResearchPlan
+      √ should create research plan outline (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        1.49 s
+Ran all test suites matching /__tests__\\unit\\openaiService.test.js/i.
